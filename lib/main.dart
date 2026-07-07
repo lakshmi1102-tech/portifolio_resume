@@ -1,29 +1,39 @@
 import 'package:flutter/material.dart';
+import 'theme/app_theme.dart';
+import 'screens/main_navigation.dart';
 
-void main(){
-  runApp(Myapp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const PortfolioApp());
 }
-class Myapp extends StatelessWidget {
-  const Myapp({super.key});
+
+class PortfolioApp extends StatefulWidget {
+  const PortfolioApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(home: Homepage(),debugShowCheckedModeBanner: false,);
+  State<PortfolioApp> createState() => _PortfolioAppState();
+}
+
+class _PortfolioAppState extends State<PortfolioApp> {
+  bool _isDarkMode = false;
+
+  void _toggleTheme() {
+    setState(() {
+      _isDarkMode = !_isDarkMode;
+    });
   }
-}
-class Homepage extends StatefulWidget {
-  const Homepage({super.key});
 
-  @override
-  State<Homepage> createState() => _HomepageState();
-}
-
-class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body:Center(
-        child: Text("this is my portifolio"),
+    return MaterialApp(
+      title: 'Konanki Lakshmi Tirupathamma | Flutter Developer Portfolio',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: _isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      home: MainNavigation(
+        isDarkMode: _isDarkMode,
+        onThemeToggle: _toggleTheme,
       ),
     );
   }
